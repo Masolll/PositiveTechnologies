@@ -1,4 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
+using TestTask.Data;
+
 namespace TestTask
 {
     public class Program
@@ -8,6 +11,10 @@ namespace TestTask
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Services.AddDbContext<ApplicationContext>(options => 
+                options.UseNpgsql(
+                    builder.Configuration.GetConnectionString("DefaultConnection")
+            ));
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
