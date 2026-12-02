@@ -34,8 +34,8 @@ namespace TestTask.Migrations
                         .IsRequired()
                         .HasColumnType("text[]");
 
-                    b.Property<byte>("AttachmentCount")
-                        .HasColumnType("smallint");
+                    b.Property<int>("AttachmentCount")
+                        .HasColumnType("integer");
 
                     b.Property<List<Guid>>("AttachmentIds")
                         .IsRequired()
@@ -76,8 +76,8 @@ namespace TestTask.Migrations
                     b.Property<DateOnly?>("PlannedDate")
                         .HasColumnType("date");
 
-                    b.Property<int>("Priority")
-                        .HasColumnType("integer");
+                    b.Property<byte>("Priority")
+                        .HasColumnType("smallint");
 
                     b.Property<double?>("Rating")
                         .HasColumnType("double precision");

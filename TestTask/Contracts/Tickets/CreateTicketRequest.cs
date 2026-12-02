@@ -1,0 +1,46 @@
+﻿using System.ComponentModel.DataAnnotations;
+using TestTask.Models.Enums;
+
+namespace TestTask.Contracts.Tickets
+{
+    public class CreateTicketRequest
+    {
+        [Required]
+        public string Description { get; set; } = string.Empty;
+
+        [Range(1, 5)]
+        public byte Priority { get; set; }
+
+        [Range(0, double.MaxValue)]
+        public decimal EstimatedCost { get; set; }
+
+        [Range(1, 5)]
+        public double? Rating { get; set; }
+
+        public long ExternalCode { get; set; }
+
+        [Range(0, int.MaxValue)]
+        public int AttachmentCount { get; set; }
+
+        [EmailAddress]
+        public string? ContactEmail { get; set; }
+
+        public TimeSpan? EstimatedDuration { get; set; }
+        public DateTime? StartDate { get; set; }
+        public DateOnly? PlannedDate { get; set; }
+
+        public bool IsActive { get; set; } = true;
+
+        public TicketStatus Status { get; set; } = TicketStatus.New;
+        public TicketCategory Category { get; set; }
+
+        public List<string> Tags { get; set; } = [];
+        public List<Guid> AttachmentIds { get; set; } = [];
+
+        public Dictionary<string, string> Metadata { get; set; } = [];
+
+        public string[] AllowedIpAddresses { get; set; } = [];
+
+        public char DivisionCode { get; set; }
+    }
+}

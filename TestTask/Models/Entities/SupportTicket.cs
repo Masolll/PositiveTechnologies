@@ -1,13 +1,16 @@
-﻿namespace TestTask.Models.Entities
+﻿using TestTask.Models.Enums;
+
+namespace TestTask.Models.Entities
 {
     public class SupportTicket
     {
         public Guid Id { get; set; }
 
-        public int Priority { get; set; } //приоритет 1 - 5
+        public byte Priority { get; set; } //приоритет 1 - 5
         public decimal EstimatedCost { get; set; } //оценочная стоимость
-        public double? Rating { get; set; } //оценка обратной связи
+        public double? Rating { get; set; } //оценка обратной связи 1 - 5
         public long ExternalCode { get; set; }
+        public int AttachmentCount { get; set; }
 
         public string Description { get; set; }
         public string? ContactEmail { get; set; }
@@ -27,26 +30,6 @@
         public Dictionary<string, string> Metadata { get; set; } //дополнительные данные
         public string[] AllowedIpAddresses { get; set; }
 
-        public byte AttachmentCount { get; set; }
-
         public char DivisionCode { get; set; } //код подразделения
-    }
-
-    public enum TicketStatus
-    {
-        New,
-        InProgress,
-        WaitingForResponse,
-        Resolved,
-        Closed
-    }
-
-    public enum TicketCategory
-    {
-        Software,
-        Hardware,
-        Network,
-        Security,
-        Other
     }
 }

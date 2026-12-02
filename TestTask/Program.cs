@@ -1,4 +1,5 @@
-
+using TestTask.Services.Interfaces;
+using TestTask.Services;
 using Microsoft.EntityFrameworkCore;
 using TestTask.Data;
 
@@ -15,6 +16,8 @@ namespace TestTask
                 options.UseNpgsql(
                     builder.Configuration.GetConnectionString("DefaultConnection")
             ));
+
+            builder.Services.AddScoped<ITicketService, TicketService>();
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
