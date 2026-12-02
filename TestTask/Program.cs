@@ -1,5 +1,7 @@
 using TestTask.Services.Interfaces;
 using TestTask.Services;
+using TestTask.Data.Repositories.Interfaces;
+using TestTask.Data.Repositories;
 using Microsoft.EntityFrameworkCore;
 using TestTask.Data;
 
@@ -18,6 +20,7 @@ namespace TestTask
             ));
 
             builder.Services.AddScoped<ITicketService, TicketService>();
+            builder.Services.AddScoped<ITicketRepository, TicketRepository>();
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

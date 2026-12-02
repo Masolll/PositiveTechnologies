@@ -1,34 +1,94 @@
 ﻿using TestTask.Contracts.Tickets;
+using TestTask.Data.Repositories.Interfaces;
 using TestTask.Models.Entities;
+using TestTask.Models.Enums;
 using TestTask.Services.Interfaces;
 
 namespace TestTask.Services
 {
     public class TicketService : ITicketService
     {
+        private readonly ITicketRepository _ticketRepository;
+
+        public TicketService(ITicketRepository ticketRepository)
+        {
+            _ticketRepository = ticketRepository;
+        }
+
         public Task<IEnumerable<SupportTicket>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            return _ticketRepository.GetAllAsync();
         }
 
         public Task<SupportTicket?> GetByIdAsync(Guid id)
         {
-            throw new NotImplementedException();
+            return _ticketRepository.GetByIdAsync(id);
         }
 
-        public Task<SupportTicket> CreateAsync(CreateTicketRequest request)
+        public Task<SupportTicket> CreateAsync(CreateTicketRequest request) 
         {
-            throw new NotImplementedException();
+            var newTicket = new SupportTicket
+            {
+                Id = Guid.NewGuid(),
+                Priority = request.Priority,
+                EstimatedCost = request.EstimatedCost,
+                Rating = null, //обратная связь неизвестна на момент создания
+                ExternalCode = request.ExternalCode,
+                AttachmentCount = request.AttachmentCount,
+                Description = request.Description,
+                ContactEmail = request.ContactEmail,
+                CreatedAt = DateTimeOffset.UtcNow, //текущее дата и время
+                EstimatedDuration = request.EstimatedDuration,
+                StartDate = null, //дата начала работы неизвестна на момент создания
+                PlannedDate = request.PlannedDate,
+                IsActive = true, //по умолчанию активен
+                Status = TicketStatus.New, //по умолчанию новый
+                Category = request.Category,
+                Tags = request.Tags,
+                AttachmentIds = request.AttachmentIds,
+                Metadata = request.Metadata,
+                AllowedIpAddresses = request.AllowedIpAddresses,
+                DivisionCode = request.DivisionCode
+            };
+            return _ticketRepository.CreateAsync(newTicket);
         }
 
-        public Task<bool> UpdateAsync(Guid id, UpdateTicketRequest request)
+        public async Task<bool> UpdateAsync(Guid id, UpdateTicketRequest request)
         {
-            throw new NotImplementedException();
+            var oldTicket = await _ticketRepository.GetByIdAsync(id);
+            if (oldTicket == null)
+            {
+                return false;
+            }
+            var updatedTicket = new SupportTicket
+            {
+                Id = id,
+                Priority = request.Priority,
+                EstimatedCost = request.EstimatedCost,
+                Rating = request.Rating,
+                ExternalCode = request.ExternalCode,
+                AttachmentCount = request.AttachmentCount,
+                Description = request.Description,
+                ContactEmail = request.ContactEmail,
+                CreatedAt = oldTicket.CreatedAt, //не меняю дату создания
+                EstimatedDuration = request.EstimatedDuration,
+                StartDate = request.StartDate,
+                PlannedDate = request.PlannedDate,
+                IsActive = request.IsActive,
+                Status = request.Status,
+                Category = request.Category,
+                Tags = request.Tags,
+                AttachmentIds = request.AttachmentIds,
+                Metadata = request.Metadata,
+                AllowedIpAddresses = request.AllowedIpAddresses,
+                DivisionCode = request.DivisionCode
+            };
+            return await _ticketRepository.UpdateAsync(updatedTicket);
         }
 
         public Task<bool> DeleteAsync(Guid id)
         {
-            throw new NotImplementedException();
+            return _ticketRepository.DeleteAsync(id);
         }
     }
 }

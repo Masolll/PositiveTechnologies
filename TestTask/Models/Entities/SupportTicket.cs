@@ -15,7 +15,7 @@ namespace TestTask.Models.Entities
         public string Description { get; set; }
         public string? ContactEmail { get; set; }
 
-        public DateTimeOffset CreatedAt { get; set; }
+        public DateTimeOffset CreatedAt { get; set; } //дата и время создания в бд
         public TimeSpan? EstimatedDuration { get; set; } //оценочная длительность
         public DateTime? StartDate { get; set; } //дата начала работы
         public DateOnly? PlannedDate { get; set; }

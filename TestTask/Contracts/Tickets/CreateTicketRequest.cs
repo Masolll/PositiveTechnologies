@@ -5,8 +5,7 @@ namespace TestTask.Contracts.Tickets
 {
     public class CreateTicketRequest
     {
-        [Required]
-        public string Description { get; set; } = string.Empty;
+        //Id нет
 
         [Range(1, 5)]
         public byte Priority { get; set; }
@@ -14,24 +13,29 @@ namespace TestTask.Contracts.Tickets
         [Range(0, double.MaxValue)]
         public decimal EstimatedCost { get; set; }
 
-        [Range(1, 5)]
-        public double? Rating { get; set; }
+        //Rating нет
 
         public long ExternalCode { get; set; }
 
         [Range(0, int.MaxValue)]
         public int AttachmentCount { get; set; }
 
+
+        [Required]
+        public string Description { get; set; } = string.Empty;
+
         [EmailAddress]
         public string? ContactEmail { get; set; }
 
+
+        //CreatedAt нет
         public TimeSpan? EstimatedDuration { get; set; }
-        public DateTime? StartDate { get; set; }
+        //StartDate нет
         public DateOnly? PlannedDate { get; set; }
 
-        public bool IsActive { get; set; } = true;
+        public bool IsActive { get; set; }
 
-        public TicketStatus Status { get; set; } = TicketStatus.New;
+        public TicketStatus Status { get; set; }
         public TicketCategory Category { get; set; }
 
         public List<string> Tags { get; set; } = [];
