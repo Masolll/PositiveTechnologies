@@ -1,4 +1,4 @@
-﻿using TestTask.Contracts.Tickets;
+﻿using Microsoft.EntityFrameworkCore;
 using TestTask.Data.Repositories.Interfaces;
 using TestTask.Models.Entities;
 
@@ -6,29 +6,63 @@ namespace TestTask.Data.Repositories
 {
     public class TicketRepository : ITicketRepository
     {
-        public Task<IEnumerable<SupportTicket>> GetAllAsync()
+        private readonly ApplicationContext _context;
+
+        public TicketRepository(ApplicationContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
         }
 
-        public Task<SupportTicket?> GetByIdAsync(Guid id)
+        public async Task<IEnumerable<SupportTicket>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            return await _context.Tickets
+                .AsNoTracking()
+                .ToListAsync();
         }
 
-        public Task<SupportTicket> CreateAsync(SupportTicket ticket)
+        public async Task<SupportTicket?> GetByIdAsync(Guid id)
         {
-            throw new NotImplementedException();
+            return await _context.Tickets
+                .AsNoTracking()
+                .FirstOrDefaultAsync(t => t.Id == id);
         }
 
-        public Task<bool> UpdateAsync(SupportTicket ticket)
+        public async Task<SupportTicket> CreateAsync(SupportTicket ticket)
         {
-            throw new NotImplementedException();
+            await _context.Tickets.AddAsync(ticket);
+            await _context.SaveChangesAsync();
+
+            return ticket;
         }
 
-        public Task<bool> DeleteAsync(Guid id)
+        public async Task<bool> UpdateAsync(SupportTicket ticket)
         {
-            throw new NotImplementedException();
+            var existingTicket = await _context.Tickets
+                .FirstOrDefaultAsync(t => t.Id == ticket.Id);
+
+            if (existingTicket == null)
+                return false;
+
+            _context.Entry(existingTicket).CurrentValues.SetValues(ticket);
+
+            await _context.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<bool> DeleteAsync(Guid id)
+        {
+            var ticket = await _context.Tickets
+                .FirstOrDefaultAsync(t => t.Id == id);
+
+            if (ticket == null)
+                return false;
+
+            _context.Tickets.Remove(ticket);
+
+            await _context.SaveChangesAsync();
+
+            return true;
         }
     }
 }
