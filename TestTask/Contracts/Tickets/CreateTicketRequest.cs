@@ -13,7 +13,7 @@ namespace TestTask.Contracts.Tickets
         [Range(0, double.MaxValue)]
         public decimal EstimatedCost { get; set; }
 
-        //Rating нет
+        //Rating нет. Заполняется при обновлении
 
         public long ExternalCode { get; set; }
 
@@ -28,14 +28,14 @@ namespace TestTask.Contracts.Tickets
         public string? ContactEmail { get; set; }
 
 
-        //CreatedAt нет
+        //CreatedAt нет. При создании DateTimeOffset.UtcNow
         public TimeSpan? EstimatedDuration { get; set; }
-        //StartDate нет
+        //StartDate нет. Заполняется при обновлении
         public DateOnly? PlannedDate { get; set; }
 
-        public bool IsActive { get; set; }
+        //IsActive нет. При создании по умолчанию true
 
-        public TicketStatus Status { get; set; }
+        //Status нет. При создании по умолчанию New
         public TicketCategory Category { get; set; }
 
         public List<string> Tags { get; set; } = [];

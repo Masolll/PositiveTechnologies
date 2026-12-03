@@ -1,4 +1,6 @@
-﻿using TestTask.Contracts.Tickets;
+﻿using Microsoft.AspNetCore.Http.Features;
+using TestTask.Contracts.Common;
+using TestTask.Contracts.Tickets;
 using TestTask.Data.Repositories.Interfaces;
 using TestTask.Models.Entities;
 using TestTask.Models.Enums;
@@ -15,9 +17,18 @@ namespace TestTask.Services
             _ticketRepository = ticketRepository;
         }
 
-        public Task<IEnumerable<SupportTicket>> GetAllAsync()
+        public async Task<PaginationResponse<SupportTicket>> GetPagesAsync(PaginationRequest request)
         {
-            return _ticketRepository.GetAllAsync();
+            var (items, totalCount) = await _ticketRepository
+                .GetPagesAsync(request.Page, request.PageSize);
+
+            return new PaginationResponse<SupportTicket>
+            {
+                Items = items,
+                Page = request.Page,
+                PageSize = request.PageSize,
+                TotalCount = totalCount
+            };
         }
 
         public Task<SupportTicket?> GetByIdAsync(Guid id)

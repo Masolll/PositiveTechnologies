@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TestTask.Contracts.Common;
 using TestTask.Contracts.Tickets;
 using TestTask.Models.Entities;
 using TestTask.Services.Interfaces;
@@ -17,9 +18,9 @@ namespace TestTask.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> Get([FromQuery] PaginationRequest request)
         {
-            var tickets = await _ticketService.GetAllAsync();
+            var tickets = await _ticketService.GetPagesAsync(request);
             return Ok(tickets);
         }
 
