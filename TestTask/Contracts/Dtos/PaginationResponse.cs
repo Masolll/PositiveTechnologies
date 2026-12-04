@@ -1,4 +1,4 @@
-﻿namespace TestTask.Contracts.Common
+﻿namespace TestTask.Contracts.Dtos
 {
     public class PaginationResponse<T>
     {

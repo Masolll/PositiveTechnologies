@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using TestTask.Contracts.Common;
-using TestTask.Contracts.Tickets;
+using TestTask.Contracts.Dtos;
 using TestTask.Models.Entities;
 using TestTask.Services.Interfaces;
 

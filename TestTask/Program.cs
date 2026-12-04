@@ -4,6 +4,7 @@ using TestTask.Data.Repositories.Interfaces;
 using TestTask.Data.Repositories;
 using Microsoft.EntityFrameworkCore;
 using TestTask.Data;
+using TestTask.Hubs;
 
 namespace TestTask
 {
@@ -21,6 +22,8 @@ namespace TestTask
 
             builder.Services.AddScoped<ITicketService, TicketService>();
             builder.Services.AddScoped<ITicketRepository, TicketRepository>();
+            builder.Services.AddSignalR();
+            builder.Services.AddScoped<ITicketNotifier, SignalRTicketNotifier>();
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -42,6 +45,7 @@ namespace TestTask
 
 
             app.MapControllers();
+            app.MapHub<TicketHub>("/hubs/tickets");
 
             app.Run();
         }

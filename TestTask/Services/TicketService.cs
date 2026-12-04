@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Http.Features;
-using TestTask.Contracts.Common;
-using TestTask.Contracts.Tickets;
+﻿using TestTask.Contracts.Dtos;
+using TestTask.Contracts.Events;
 using TestTask.Data.Repositories.Interfaces;
 using TestTask.Models.Entities;
 using TestTask.Models.Enums;
@@ -11,10 +10,12 @@ namespace TestTask.Services
     public class TicketService : ITicketService
     {
         private readonly ITicketRepository _ticketRepository;
+        private readonly ITicketNotifier _notifier;
 
-        public TicketService(ITicketRepository ticketRepository)
+        public TicketService(ITicketRepository ticketRepository, ITicketNotifier notifier)
         {
             _ticketRepository = ticketRepository;
+            _notifier = notifier;
         }
 
         public async Task<PaginationResponse<SupportTicket>> GetPagesAsync(PaginationRequest request)
@@ -36,7 +37,7 @@ namespace TestTask.Services
             return _ticketRepository.GetByIdAsync(id);
         }
 
-        public Task<SupportTicket> CreateAsync(CreateTicketRequest request) 
+        public async Task<SupportTicket> CreateAsync(CreateTicketRequest request) 
         {
             var newTicket = new SupportTicket
             {
@@ -61,7 +62,16 @@ namespace TestTask.Services
                 AllowedIpAddresses = request.AllowedIpAddresses,
                 DivisionCode = request.DivisionCode
             };
-            return _ticketRepository.CreateAsync(newTicket);
+            var resultTicket = await _ticketRepository.CreateAsync(newTicket);
+            var notification = new TicketChangedEvent
+            {
+                TicketId = resultTicket.Id,
+                ChangeType = TicketChangeType.Created,
+                OccurredAt = DateTimeOffset.UtcNow,
+            };
+            await _notifier.NotifyAsync(notification);
+
+            return resultTicket;
         }
 
         public async Task<bool> UpdateAsync(Guid id, UpdateTicketRequest request)
@@ -94,12 +104,34 @@ namespace TestTask.Services
                 AllowedIpAddresses = request.AllowedIpAddresses,
                 DivisionCode = request.DivisionCode
             };
-            return await _ticketRepository.UpdateAsync(updatedTicket);
+            var isSuccess = await _ticketRepository.UpdateAsync(updatedTicket);
+            if (isSuccess)
+            {
+                var notification = new TicketChangedEvent
+                {
+                    TicketId = updatedTicket.Id,
+                    ChangeType = TicketChangeType.Updated,
+                    OccurredAt = DateTimeOffset.UtcNow
+                };
+                await _notifier.NotifyAsync(notification);
+            }
+            return isSuccess;
         }
 
-        public Task<bool> DeleteAsync(Guid id)
+        public async Task<bool> DeleteAsync(Guid id)
         {
-            return _ticketRepository.DeleteAsync(id);
+            var isSuccess = await _ticketRepository.DeleteAsync(id);
+            if (isSuccess)
+            {
+                var notification = new TicketChangedEvent
+                {
+                    TicketId = id,
+                    ChangeType = TicketChangeType.Deleted,
+                    OccurredAt = DateTimeOffset.UtcNow
+                };
+                await _notifier.NotifyAsync(notification);
+            }
+            return isSuccess;
         }
     }
 }

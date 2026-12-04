@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using TestTask.Models.Enums;
-using TestTask.Validations;
+using TestTask.Contracts.Validations;
 
-namespace TestTask.Contracts.Tickets
+namespace TestTask.Contracts.Dtos
 {
     public class UpdateTicketRequest
     {

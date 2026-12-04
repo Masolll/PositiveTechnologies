@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace TestTask.Contracts.Common
+namespace TestTask.Contracts.Dtos
 {
     public class PaginationRequest
     {

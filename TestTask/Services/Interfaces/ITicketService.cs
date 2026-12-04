@@ -1,6 +1,5 @@
 ﻿using TestTask.Models.Entities;
-using TestTask.Contracts.Tickets;
-using TestTask.Contracts.Common;
+using TestTask.Contracts.Dtos;
 
 namespace TestTask.Services.Interfaces
 {
