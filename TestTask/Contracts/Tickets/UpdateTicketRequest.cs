@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using TestTask.Models.Enums;
+using TestTask.Validations;
 
 namespace TestTask.Contracts.Tickets
 {
@@ -10,7 +11,7 @@ namespace TestTask.Contracts.Tickets
         [Range(1, 5)]
         public byte Priority { get; set; }
 
-        [Range(0, double.MaxValue)]
+        [Range(typeof(decimal), "0", $"79228162514264337593543950335")] //decimal.MaxValue
         public decimal EstimatedCost { get; set; }
 
         [Range(1, 5)]
@@ -34,12 +35,20 @@ namespace TestTask.Contracts.Tickets
 
         public bool IsActive { get; set; }
 
+        [EnumDataType(typeof(TicketStatus))]
         public TicketStatus Status { get; set; }
+
+        [EnumDataType(typeof(TicketCategory))]
         public TicketCategory Category { get; set; }
 
+        [NonEmptyStringCollection]
         public List<string> Tags { get; set; } = [];
         public List<Guid> AttachmentIds { get; set; } = [];
+
+        [ValidMetadata]
         public Dictionary<string, string> Metadata { get; set; } = [];
+
+        [IpAddressArray]
         public string[] AllowedIpAddresses { get; set; } = [];
 
         public char DivisionCode { get; set; }
