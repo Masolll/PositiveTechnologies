@@ -24,6 +24,8 @@ namespace TestTask
             builder.Services.AddScoped<ITicketRepository, TicketRepository>();
             builder.Services.AddSignalR();
             builder.Services.AddScoped<ITicketNotifier, SignalRTicketNotifier>();
+            builder.Services.AddScoped<IExportService, ExportService>();
+            builder.Services.AddHttpClient<IExportHttpClient, ExportHttpClient>();
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

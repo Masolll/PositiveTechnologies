@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="ExternalServiceMock/ExternalServiceMock.csproj" Id="6bbcbefb-5792-4efc-a279-a8068b44b835" />
   <Project Path="TestTask/TestTask.csproj" />
 </Solution>

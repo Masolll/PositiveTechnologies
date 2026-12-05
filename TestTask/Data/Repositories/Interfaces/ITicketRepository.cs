@@ -4,6 +4,7 @@ namespace TestTask.Data.Repositories.Interfaces
 {
     public interface ITicketRepository
     {
+        Task<IEnumerable<SupportTicket>> GetAllAsync();
         Task<(IEnumerable<SupportTicket> Items, int TotalCount)> GetPagesAsync(int page, int pageSize);
 
         Task<SupportTicket?> GetByIdAsync(Guid id);

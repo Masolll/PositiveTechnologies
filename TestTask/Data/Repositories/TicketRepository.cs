@@ -13,6 +13,14 @@ namespace TestTask.Data.Repositories
             _context = context;
         }
 
+        public async Task<IEnumerable<SupportTicket>> GetAllAsync()
+        {
+            return await _context.Tickets
+                .AsNoTracking()
+                .OrderBy(t => t.Id)
+                .ToListAsync();
+        }
+
         public async Task<(IEnumerable<SupportTicket> Items, int TotalCount)> GetPagesAsync(int page, int pageSize)
         {
             var query = _context.Tickets

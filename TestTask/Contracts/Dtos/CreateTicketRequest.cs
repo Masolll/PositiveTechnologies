@@ -11,7 +11,7 @@ namespace TestTask.Contracts.Dtos
         [Range(1, 5)]
         public byte Priority { get; set; }
 
-        [Range(typeof(decimal), "0", $"79228162514264337593543950335")] //decimal.MaxValue
+        [Range(typeof(decimal), "0", "79228162514264337593543950335")] //decimal.MaxValue
         public decimal EstimatedCost { get; set; }
 
         //Rating нет. Заполняется при обновлении
