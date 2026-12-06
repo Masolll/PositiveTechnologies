@@ -1,10 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Tests.Repositories.Data;
 using TestTask.Data.Repositories;
 using TestTask.Models.Entities;
 using TestTask.Models.Enums;
 using Xunit;
 
-namespace Tests
+namespace Tests.Repositories
 {
     [Collection("Database collection")]
     public class TicketRepositoryTests

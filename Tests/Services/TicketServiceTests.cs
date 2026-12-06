@@ -7,7 +7,7 @@ using TestTask.Models.Enums;
 using TestTask.Services;
 using TestTask.Services.Interfaces;
 
-namespace Tests
+namespace Tests.Services
 {
     public class TicketServiceTests
     {

@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using TestTask.Data;
 
-namespace Tests
+namespace Tests.Repositories.Data
 {
     public class TestDatabaseFixture
     {
